@@ -1,0 +1,21 @@
+# Test application properties
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:16:///tariffe_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+    username: test
+    password: test
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: '1'
+      logic-not-delete-value: '0'
+
+logging:
+  level:
+    com.tariffe: DEBUG
+    org.testcontainers: INFO
